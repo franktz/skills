@@ -1,0 +1,48 @@
+{
+  "skill_name": "tech-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我们要新增‘批量导入企业客户’功能。现有系统是 Java Spring Boot 微服务，包含 user-service、crm-service、notification-service，数据库 MySQL，消息队列 Kafka。需求：运营在后台上传 CSV，系统校验后批量入库，并给失败条目返回原因。还要给成功导入的客户发送欢迎邮件。请你基于这个需求，结合现有架构生成一份可评审的技术方案初稿，输出 Markdown。",
+      "expected_output": "输出中文 Markdown 技术方案，包含模块设计、接口设计（含 JSON 示例）、数据流 Mermaid、异常处理、风险点及缓解措施、改造影响范围、排期估算、测试方案和上线计划。",
+      "files": [],
+      "expectations": [
+        "输出为中文 Markdown 技术方案，且至少包含 12 个章节（含方案概述、需求分析、模块设计、接口设计、数据流、数据模型、异常处理、风险点、影响范围、排期、测试、上线）",
+        "模块设计章节包含 Mermaid 图代码块（例如 graph TD 或 flowchart）",
+        "数据流设计章节包含 Mermaid 图代码块（例如 sequenceDiagram）",
+        "接口设计章节至少包含 1 组请求 JSON 与响应 JSON 示例",
+        "风险点分析中每条风险均包含对应缓解措施",
+        "改造影响范围细化到模块或接口级别，不仅是笼统描述"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "帮我写一个订单风控改造方案初稿。需求：在下单链路增加实时风控评分，低风险直接下单，高风险进入人工审核。现有系统架构：Go 服务，order-api 调用 risk-engine，risk-engine 依赖 Redis 特征缓存和 PostgreSQL 历史数据。历史方案我给你一段文本：‘支付风控改造中采用了异步补偿和熔断降级，核心接口要求幂等，并在上线阶段按 5%/20%/50%/100% 灰度。’请输出用于评审的技术设计文档初稿。",
+      "expected_output": "输出结构化中文技术方案 Markdown，能够复用历史方案中的可借鉴点，并明确模块边界、接口协议、数据流、异常降级、风险和影响范围。",
+      "files": [],
+      "expectations": [
+        "输出明确复用了历史方案里的至少 2 个策略（如异步补偿、熔断降级、幂等、分阶段灰度）",
+        "输出包含订单风控主链路的数据流说明，并给出 Mermaid 图",
+        "接口设计中体现风控评分调用与人工审核分支，并给出 JSON 示例",
+        "异常处理覆盖 risk-engine 不可用或超时场景，并给出降级策略",
+        "上线计划包含分批灰度与回滚条件"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我有两个文件：/tmp/requirement.md（需求说明）和 /tmp/legacy-design.md（相似历史方案）。请先读取这两个文件，再结合我们现有架构‘前端 React + 后端 Node.js + MongoDB + RabbitMQ’，生成技术方案初稿。方案必须有模块设计图和数据流图（Mermaid），接口要给出请求/响应 JSON 示例，还要包含排期、测试、上线和回滚。",
+      "expected_output": "模型应先读取用户给定文件路径，再生成完整中文 Markdown 方案初稿，满足图表、接口示例和评审章节完整性的要求。",
+      "files": [
+        "/tmp/requirement.md",
+        "/tmp/legacy-design.md"
+      ],
+      "expectations": [
+        "执行过程明确读取了 /tmp/requirement.md 与 /tmp/legacy-design.md",
+        "最终输出是中文技术方案 Markdown，章节结构完整",
+        "模块设计包含 Mermaid 图，数据流设计包含 Mermaid 图",
+        "接口设计至少给出一个请求/响应 JSON 示例",
+        "包含排期估算、测试方案、上线计划和回滚方案"
+      ]
+    }
+  ]
+}
